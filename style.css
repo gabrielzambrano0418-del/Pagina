@@ -1,10 +1,9 @@
-/* VARIABLES DE COLOR AZUL Y BLANCO */
 :root {
     --blue-dark: #003366;
     --blue-primary: #0056b3;
     --blue-light: #e6f0fa;
     --white: #ffffff;
-    --gray-border: #d0e1f9;
+    --gray-border: #c2d6f0;
     --text-dark: #1a2530;
 }
 
@@ -26,7 +25,7 @@ header {
     background: linear-gradient(135deg, var(--blue-dark), var(--blue-primary));
     color: var(--white);
     text-align: center;
-    padding: 4rem 1.5rem;
+    padding: 3.5rem 1.5rem;
     border-bottom: 5px solid var(--blue-light);
 }
 
@@ -42,19 +41,14 @@ header {
 }
 
 header h1 {
-    font-size: 2.2rem;
+    font-size: 2.1rem;
     margin-bottom: 0.5rem;
-}
-
-header p {
-    font-size: 1.1rem;
-    opacity: 0.95;
 }
 
 /* CONTENEDOR PRINCIPAL */
 .container {
     max-width: 900px;
-    margin: 2.5rem auto;
+    margin: 2rem auto;
     padding: 0 1.5rem;
 }
 
@@ -110,7 +104,7 @@ header p {
     background: var(--white);
     border: 2px solid var(--blue-primary);
     border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0, 51, 102, 0.2);
+    box-shadow: 0 10px 25px rgba(0, 51, 102, 0.25);
     overflow: hidden;
     z-index: 1000;
     display: flex;
@@ -126,10 +120,11 @@ header p {
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
+    user-select: none;
 }
 
 .chat-body {
-    height: 310px;
+    height: 340px;
     padding: 1rem;
     overflow-y: auto;
     display: flex;
@@ -139,18 +134,16 @@ header p {
 }
 
 .message {
-    max-width: 82%;
+    max-width: 88%;
     padding: 0.75rem 1rem;
-    border-radius: 14px;
+    border-radius: 12px;
     font-size: 0.9rem;
-    word-wrap: break-word;
 }
 
 .bot-msg {
     background-color: var(--blue-light);
     color: var(--blue-dark);
     align-self: flex-start;
-    border-bottom-left-radius: 2px;
     border: 1px solid var(--gray-border);
 }
 
@@ -158,19 +151,56 @@ header p {
     background-color: var(--blue-primary);
     color: var(--white);
     align-self: flex-end;
-    border-bottom-right-radius: 2px;
 }
 
+/* ESTILOS DEL FORMULARIO DENTRO DEL BOT */
+.bot-form {
+    background-color: var(--blue-light);
+    border: 1px solid var(--blue-primary);
+    border-radius: 10px;
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.bot-form input {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid var(--gray-border);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background: var(--white);
+    color: var(--text-dark);
+}
+
+.bot-form input:focus {
+    outline: none;
+    border-color: var(--blue-primary);
+}
+
+.btn-submit-form {
+    background-color: var(--blue-primary);
+    color: var(--white);
+    border: none;
+    padding: 0.7rem;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit-form:hover {
+    background-color: var(--blue-dark);
+}
+
+/* SUGERENCIAS Y ENTRADA DE TEXTO */
 .chat-suggestions {
     display: flex;
     gap: 0.4rem;
     padding: 0.5rem;
     background-color: var(--blue-light);
     border-top: 1px solid var(--gray-border);
-}
-
-.chat-suggestions.hidden {
-    display: none;
 }
 
 .chat-suggestions button {
@@ -182,7 +212,6 @@ header p {
     font-size: 0.75rem;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
 }
 
 .chat-suggestions button:hover {
@@ -201,7 +230,6 @@ header p {
     border: none;
     padding: 0.85rem;
     outline: none;
-    color: var(--text-dark);
 }
 
 .chat-input-area button {
@@ -211,9 +239,13 @@ header p {
     padding: 0 1.2rem;
     cursor: pointer;
     font-weight: bold;
-    transition: 0.2s;
 }
 
 .chat-input-area button:hover {
     background: var(--blue-dark);
 }
+
+/* CLASE PARA OCULTAR ELEMENTOS */
+.hidden {
+    display: none !important;
+    }
