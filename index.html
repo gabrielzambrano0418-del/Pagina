@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Gabriel Zambrano</title>
+    <style>
+        /* --- ESTILOS GENERALES (CSS) --- */
+        :root {
+            --primary: #0056b3; /* Azul institucional tipo UNEFA */
+            --secondary: #00a8ff;
+            --dark: #1e272e;
+            --light: #f5f6fa;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Encabezado y Perfil */
+        header {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .profile-badge {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 0.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .info-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* --- ASISTENTE VIRTUAL (CHATBOT) --- */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 340px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .chat-body {
+            height: 300px;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            background: #f9fbfd;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 0.7rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .bot-msg {
+            background: #e1e8ed;
+            color: var(--dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .user-msg {
+            background: var(--primary);
+            color: var(--white);
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .chat-suggestions {
+            display: flex;
+            gap: 0.4rem;
+            padding: 0.5rem;
+            background: #f1f2f6;
+            overflow-x: auto;
+        }
+
+        .suggestion-btn {
+            background: var(--white);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.3rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .suggestion-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            border: none;
+            padding: 0.8rem;
+            outline: none;
+        }
+
+        .chat-input-area button {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0 1.2rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .chat-input-area button:hover {
+            background: #004494;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SECCIÓN PRINCIPAL -->
+    <header>
+        <span class="profile-badge">Desarrollador & Estudiante</span>
+        <h1>Gabriel Alexander Zambrano Ramírez</h1>
+        <p>Estudiante de Programación en la UNEFA | 2 años de experiencia en desarrollo</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>Sobre Mí</h2>
+            <p>
+                ¡Hola! Soy <strong>Gabriel Zambrano Ramírez Alexander</strong>, tengo <strong>19 años</strong> y actualmente me encuentro cursando mis estudios de programación en la <strong>Universidad Nacional Experimental Politécnica de la Fuerza Armada Nacional Bolivariana (UNEFA)</strong>. Cuento con <strong>2 años de experiencia</strong> creando soluciones de software y aprendiendo nuevas tecnologías.
+            </p>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Nombre Completo</strong>
+                    <span>Gabriel Alexander Zambrano Ramírez</span>
+                </div>
+                <div class="info-item">
+                    <strong>Edad</strong>
+                    <span>19 años</span>
+                </div>
+                <div class="info-item">
+                    <strong>Universidad</strong>
+                    <span>UNEFA</span>
+                </div>
+                <div class="info-item">
+                    <strong>Carrera & Experiencia</strong>
+                    <span>Programación (2 años de exp.)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASISTENTE VIRTUAL -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header" onclick="toggleChat()">
+            <span>🤖 Asistente de Gabriel</span>
+            <span id="toggleIcon">▼</span>
+        </div>
+        
+        <div class="chat-body" id="chatBody">
+            <div class="message bot-msg">
+                ¡Hola! Soy el asistente virtual de <strong>Gabriel Alexander Zambrano Ramírez</strong>. Tiene 19 años, estudia programación en la <strong>UNEFA</strong> y cuenta con 2 años de experiencia. ¿Qué te gustaría saber sobre él?
+            </div>
+        </div>
+
+        <!-- Botones de preguntas rápidas -->
+        <div class="chat-suggestions" id="chatSuggestions">
+            <button class="suggestion-btn" onclick="sendQuickMessage('¿Dónde estudia?')">¿Dónde estudia?</button>
+            <button class="suggestion-btn" onclick="sendQuickMessage('¿Cuánta experiencia tiene?')">Experiencia</button>
+            <button class="suggestion-btn" onclick="sendQuickMessage('¿Qué edad tiene?')">Edad</button>
+        </div>
+
+        <div class="chat-input-area" id="chatInputArea">
+            <input type="text" id="userInput" placeholder="Escribe tu pregunta..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
+    </div>
+
+    <!-- LÓGICA DEL ASISTENTE (JAVASCRIPT) -->
+    <script>
+        const chatBody = document.getElementById('chatBody');
+        const userInput = document.getElementById('userInput');
+        let isChatOpen = true;
+
+        // Minimizar o maximizar el chat
+        function toggleChat() {
+            const suggestions = document.getElementById('chatSuggestions');
+            const inputArea = document.getElementById('chatInputArea');
+            const icon = document.getElementById('toggleIcon');
+
+            isChatOpen = !isChatOpen;
+            chatBody.style.display = isChatOpen ? 'flex' : 'none';
+            suggestions.style.display = isChatOpen ? 'flex' : 'none';
+            inputArea.style.display = isChatOpen ? 'flex' : 'none';
+            icon.textContent = isChatOpen ? '▼' : '▲';
+        }
+
+        // Enviar mensaje con la tecla Enter
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Usar los botones de sugerencias rápidas
+        function sendQuickMessage(text) {
+            userInput.value = text;
+            sendMessage();
+        }
+
+        // Procesar y mostrar mensajes
+        function sendMessage() {
+            const text = userInput.value.trim();
+            if (text === '') return;
+
+            // Mostrar mensaje del usuario
+            appendMessage(text, 'user-msg');
+            userInput.value = '';
+
+            // Simular tiempo de respuesta del asistente
+            setTimeout(() => {
+                const reply = getBotResponse(text.toLowerCase());
+                appendMessage(reply, 'bot-msg');
+            }, 500);
+        }
+
+        // Añadir burbuja de texto al chat
+  
