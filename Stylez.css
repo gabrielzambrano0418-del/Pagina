@@ -1,0 +1,219 @@
+/* VARIABLES DE COLOR AZUL Y BLANCO */
+:root {
+    --blue-dark: #003366;
+    --blue-primary: #0056b3;
+    --blue-light: #e6f0fa;
+    --white: #ffffff;
+    --gray-border: #d0e1f9;
+    --text-dark: #1a2530;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* ENCABEZADO */
+header {
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue-primary));
+    color: var(--white);
+    text-align: center;
+    padding: 4rem 1.5rem;
+    border-bottom: 5px solid var(--blue-light);
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--white);
+    color: var(--blue-primary);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+.card {
+    background: var(--white);
+    border: 2px solid var(--blue-light);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 6px 20px rgba(0, 86, 179, 0.08);
+}
+
+.card h2 {
+    color: var(--blue-primary);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--blue-light);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+.info-box {
+    background-color: var(--blue-light);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--blue-primary);
+}
+
+.info-box .label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--blue-dark);
+}
+
+.info-box .value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--blue-primary);
+}
+
+/* --- ASISTENTE VIRTUAL --- */
+.chat-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 350px;
+    background: var(--white);
+    border: 2px solid var(--blue-primary);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 51, 102, 0.2);
+    overflow: hidden;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    background: var(--blue-primary);
+    color: var(--white);
+    padding: 1rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.chat-body {
+    height: 310px;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    background-color: var(--white);
+}
+
+.message {
+    max-width: 82%;
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    word-wrap: break-word;
+}
+
+.bot-msg {
+    background-color: var(--blue-light);
+    color: var(--blue-dark);
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+    border: 1px solid var(--gray-border);
+}
+
+.user-msg {
+    background-color: var(--blue-primary);
+    color: var(--white);
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+.chat-suggestions {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.5rem;
+    background-color: var(--blue-light);
+    border-top: 1px solid var(--gray-border);
+}
+
+.chat-suggestions.hidden {
+    display: none;
+}
+
+.chat-suggestions button {
+    background: var(--white);
+    border: 1px solid var(--blue-primary);
+    color: var(--blue-primary);
+    padding: 0.3rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chat-suggestions button:hover {
+    background: var(--blue-primary);
+    color: var(--white);
+}
+
+.chat-input-area {
+    display: flex;
+    border-top: 1px solid var(--gray-border);
+    background: var(--white);
+}
+
+.chat-input-area input {
+    flex: 1;
+    border: none;
+    padding: 0.85rem;
+    outline: none;
+    color: var(--text-dark);
+}
+
+.chat-input-area button {
+    background: var(--blue-primary);
+    color: var(--white);
+    border: none;
+    padding: 0 1.2rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.chat-input-area button:hover {
+    background: var(--blue-dark);
+}
